@@ -9,7 +9,7 @@ TITLE_UPDATED = TITLE + '_updated'
 NOT_STARTED = 'not-started'
 DONE = "done"
 DESCRIPTION = "test"
-DUE = "2024-01-01"
+DUE = "2025-09-03"
 
 TOKEN = os.environ["NOTION_TOKEN"]
 DATABASE_ID = os.environ["NOTION_DATABASE_ID"]
