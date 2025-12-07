@@ -8,7 +8,7 @@ import aiohttp
 import async_timeout
 from datetime import datetime
 
-from .const import NOTION_URL, NOTION_VERSION, TASK_STATUS_PROPERTY, TASK_DATE_PROPERTY, TASK_DESCRIPTION_PROPERTY
+from .const import NOTION_URL, NOTION_VERSION, TASK_STATUS_PROPERTY, TASK_DATE_PROPERTY
 from .notion_property_helper import NotionPropertyHelper as propHelper
 
 
@@ -70,8 +70,7 @@ class NotionApiClient:
         task_id: str,
         title: str,
         status: str,
-        due: datetime,
-        description: str
+        due: datetime
     ) -> any:
         """Update task in Notion.
 
@@ -80,14 +79,12 @@ class NotionApiClient:
             title: (str): Title of the task
             status (str): Status of the task
             due (datetime): Due date of the task
-            description (str): Description of the task
 
         """
         task_data = await self._get_task_template()
         task_data = propHelper.set_property_by_id("title", title, task_data)
         task_data = propHelper.set_property_by_id(TASK_STATUS_PROPERTY, status, task_data)
         task_data = propHelper.set_property_by_id(TASK_DATE_PROPERTY, due, task_data)
-        task_data = propHelper.set_property_by_id(TASK_DESCRIPTION_PROPERTY, description, task_data)
         update_properties = task_data['properties']
         return await self._api_wrapper(
             method="patch",
