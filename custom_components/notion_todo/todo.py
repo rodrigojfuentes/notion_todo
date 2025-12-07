@@ -29,15 +29,13 @@ async def async_setup_entry(
         for e in entities
     )
 
-STATUS_IN_PROGRESS = 'in-progress'
-STATUS_ARCHIVED = 'archived'
-STATUS_DONE = 'done'
-STATUS_NOT_STARTED = 'not-started'
+STATUS_NOT_STARTED = 'Not started'
+STATUS_IN_PROGRESS = 'In progress'
+STATUS_DONE = 'Done'
 NOTION_TO_HASS_STATUS = {
     STATUS_NOT_STARTED: TodoItemStatus.NEEDS_ACTION,
     STATUS_IN_PROGRESS: TodoItemStatus.NEEDS_ACTION,
-    STATUS_DONE: TodoItemStatus.COMPLETED,
-    STATUS_ARCHIVED: TodoItemStatus.COMPLETED
+    STATUS_DONE: TodoItemStatus.COMPLETED
 }
 HASS_TO_NOTION_STATUS = {
     TodoItemStatus.NEEDS_ACTION: STATUS_NOT_STARTED,
@@ -102,8 +100,6 @@ class NotionTodoListEntity(CoordinatorEntity[NotionDataUpdateCoordinator], TodoL
         status = HASS_TO_NOTION_STATUS[item.status]
         if self._status[uid] == STATUS_IN_PROGRESS and status == STATUS_NOT_STARTED:
             status = STATUS_IN_PROGRESS
-        if self._status[uid] == STATUS_ARCHIVED and status == STATUS_DONE:
-            status = STATUS_ARCHIVED
 
         await self.coordinator.client.update_task(task_id=uid,
                                                   title=item.summary,
