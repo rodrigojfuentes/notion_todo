@@ -144,6 +144,8 @@ class NotionApiClient:
             database = await self._get_database()
             properties = database['properties']
             propHelper.del_properties_except(["title", TASK_STATUS_PROPERTY, TASK_DATE_PROPERTY], properties)
+            for key, value in properties.items():
+                del value['description']
             self._task_template = {
                 'parent': {'data_source_id': self._database_id},
                 'properties': properties
