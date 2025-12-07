@@ -3,13 +3,15 @@ import os
 import aiohttp
 import unittest
 from custom_components.notion_todo.api import NotionApiClient
+from dotenv import load_dotenv
 
 TITLE = "title"
 TITLE_UPDATED = TITLE + '_updated'
 NOT_STARTED = 'not-started'
 DONE = "done"
-DESCRIPTION = "test"
 DUE = "2025-09-03"
+
+load_dotenv()
 
 TOKEN = os.environ["NOTION_TOKEN"]
 DATABASE_ID = os.environ["NOTION_DATABASE_ID"]
