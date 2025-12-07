@@ -170,6 +170,6 @@ class NotionPropertyHelper:
     @staticmethod
     def _status(prop, value = None):
         if value:
-            return {"type": "status", "status": {"id": value}}
+            return {"type": "status", "status": {"name": value}}
         else:
-            return prop['status']['id']
+            return prop['status']['name']
