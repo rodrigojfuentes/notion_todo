@@ -61,7 +61,7 @@ class NotionApiClient:
         """Get data from the API."""
         return await self._api_wrapper(
             method="post",
-            url=f"{NOTION_URL}/databases/{self._database_id}/query",
+            url=f"{NOTION_URL}/data_sources/{self._database_id}/query",
             headers=self._headers
         )
 
@@ -135,7 +135,7 @@ class NotionApiClient:
     async def _get_database(self):
         return await self._api_wrapper(
             method="get",
-            url=f"{NOTION_URL}/databases/{self._database_id}",
+            url=f"{NOTION_URL}/data_sources/{self._database_id}",
             headers=self._headers
         )
 
@@ -143,9 +143,9 @@ class NotionApiClient:
         if not self._task_template:
             database = await self._get_database()
             properties = database['properties']
-            propHelper.del_properties_except(["title", TASK_STATUS_PROPERTY, TASK_DATE_PROPERTY, TASK_DESCRIPTION_PROPERTY], properties)
+            propHelper.del_properties_except(["title", TASK_STATUS_PROPERTY, TASK_DATE_PROPERTY], properties)
             self._task_template = {
-                'parent': {'database_id': self._database_id},
+                'parent': {'data_source_id': self._database_id},
                 'properties': properties
             }
         return copy.deepcopy(self._task_template)
