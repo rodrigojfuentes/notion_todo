@@ -7,8 +7,8 @@ from dotenv import load_dotenv
 
 TITLE = "title"
 TITLE_UPDATED = TITLE + '_updated'
-NOT_STARTED = 'not-started'
-DONE = "done"
+NOT_STARTED = 'Not started'
+DONE = "Done"
 DUE = "2025-09-03"
 
 load_dotenv()
@@ -69,12 +69,11 @@ class TestApi(unittest.IsolatedAsyncioTestCase):
             client = NotionApiClient(TOKEN, DATABASE_ID, session)
             uid = await self.__create_task(client)
 
-            result = await client.update_task(uid, TITLE_UPDATED, DONE, DUE, DESCRIPTION)
+            result = await client.update_task(uid, TITLE_UPDATED, DONE, DUE)
 
             assert result["properties"]["Task name"]["title"][0]["text"]["content"] == TITLE_UPDATED
-            assert result["properties"]["Status"]["status"]["id"] == DONE
+            assert result["properties"]["Status"]["status"]["name"] == DONE
             assert result["properties"]["Due"]["date"]["start"] == DUE
-            assert result["properties"]["Summary"]["rich_text"][0]["text"]["content"] == DESCRIPTION
 
     async def test_update_given_no_due_date_should_return_expected_result(self):
         """Test updating a task without a due date."""
@@ -82,8 +81,7 @@ class TestApi(unittest.IsolatedAsyncioTestCase):
             client = NotionApiClient(TOKEN, DATABASE_ID, session)
             uid = await self.__create_task(client)
 
-            result = await client.update_task(uid, TITLE_UPDATED, DONE, None, DESCRIPTION)
+            result = await client.update_task(uid, TITLE_UPDATED, DONE, None)
 
             assert result["properties"]["Task name"]["title"][0]["text"]["content"] == TITLE_UPDATED
-            assert result["properties"]["Status"]["status"]["id"] == DONE
-            assert result["properties"]["Summary"]["rich_text"][0]["text"]["content"] == DESCRIPTION
+            assert result["properties"]["Status"]["status"]["name"] == DONE
